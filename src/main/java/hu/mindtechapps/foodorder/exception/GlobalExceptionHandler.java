@@ -22,6 +22,12 @@ public class GlobalExceptionHandler {
         return ApiError.of(HttpStatus.BAD_REQUEST.value(), "Validation failed", fieldErrors);
     }
 
+    @ExceptionHandler(ResourceNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ApiError handleNotFound(ResourceNotFoundException exception) {
+        return ApiError.of(HttpStatus.NOT_FOUND.value(), exception.getMessage());
+    }
+
     @ExceptionHandler(EmailAlreadyUsedException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ApiError handleEmailAlreadyUsed(EmailAlreadyUsedException exception) {
