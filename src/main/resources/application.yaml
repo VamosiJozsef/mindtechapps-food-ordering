@@ -1,3 +1,36 @@
 spring:
   application:
     name: foodorder
+
+  datasource:
+    url: jdbc:h2:mem:foodorder;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  liquibase:
+    enabled: false
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+      jakarta:
+        persistence:
+          schema-generation:
+            scripts:
+              action: create
+              create-target: target/schema.sql
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
