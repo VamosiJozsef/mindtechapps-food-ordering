@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByRestaurantId(Long restaurantId);
     List<Order> findByCustomerId(Long customerId);
+    List<Order> findByRestaurantOwnerId(Long ownerId);
     @EntityGraph(attributePaths = {"customer", "restaurant", "items", "items.menuItem"})
     Optional<Order> findWithDetailsById(Long id);
 }

@@ -7,6 +7,7 @@ import hu.mindtechapps.foodorder.dto.UserResponse;
 import hu.mindtechapps.foodorder.security.AppUserPrincipal;
 import hu.mindtechapps.foodorder.service.AuthService;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,7 @@ public class AuthController {
     private final AuthService authService;
 
     @PostMapping("/register")
+    @SecurityRequirements
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Register a new customer or restaurant owner")
     public UserResponse register(@Valid @RequestBody RegisterRequest request) {
@@ -35,6 +37,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
+    @SecurityRequirements
     @Operation(summary = "Exchange credentials for a JWT")
     public LoginResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);

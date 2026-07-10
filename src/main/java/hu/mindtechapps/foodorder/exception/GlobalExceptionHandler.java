@@ -34,6 +34,24 @@ public class GlobalExceptionHandler {
         return ApiError.of(HttpStatus.CONFLICT.value(), exception.getMessage());
     }
 
+    @ExceptionHandler(ForbiddenOperationException.class)
+    @ResponseStatus(HttpStatus.FORBIDDEN)
+    public ApiError handleForbidden(ForbiddenOperationException exception) {
+        return ApiError.of(HttpStatus.FORBIDDEN.value(), exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidOrderException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiError handleInvalidOrder(InvalidOrderException exception) {
+        return ApiError.of(HttpStatus.BAD_REQUEST.value(), exception.getMessage());
+    }
+
+    @ExceptionHandler(InvalidStatusTransitionException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ApiError handleInvalidTransition(InvalidStatusTransitionException exception) {
+        return ApiError.of(HttpStatus.CONFLICT.value(), exception.getMessage());
+    }
+
     @ExceptionHandler({BadCredentialsException.class, DisabledException.class})
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
     public ApiError handleBadCredentials(Exception exception) {
