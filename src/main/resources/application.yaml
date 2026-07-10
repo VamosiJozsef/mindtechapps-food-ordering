@@ -24,13 +24,12 @@ spring:
     properties:
       hibernate:
         format_sql: true
-      jakarta:
-        persistence:
-          schema-generation:
-            scripts:
-              action: create
-              create-target: target/schema.sql
 
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET:zEuF1V8nFMs08rCzWQuDhZv5/mOh6xfKr9aCUL5z4r1gEWjGVb3FdRIDeCrH4J9V}
+    expiration: 24h
